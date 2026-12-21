@@ -446,6 +446,10 @@ class IM_AE(object):
 
         batch_index_list = np.arange(self.dataset_len)
         iter_counter = 0
+        toy_hook = None # TOY: optional learning log (toy/hook.py), only when TOY_LOG names an experiment file
+        if os.environ.get("TOY_LOG"):
+            from toy.hook import ToyHook
+            toy_hook = ToyHook(self, os.environ["TOY_LOG"])
         
         for epoch in range(0, training_epoch):
             np.random.shuffle(batch_index_list)
@@ -530,6 +534,8 @@ class IM_AE(object):
                     loss_g.backward()
                     self.optimizer_g.step()
 
+                if toy_hook is not None: # TOY: log every loss; save the probe shapes at the chosen iterations
+                    toy_hook.step(iter_counter, loss_d_real, loss_d_fake, loss_r, loss_g)
 
                 if epoch%1==0:
                     img_y = dxb//4

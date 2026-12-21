@@ -1,0 +1,33 @@
+{
+ "experiment": "E0",
+ "groove": {
+  "width": 4,
+  "depth": 3,
+  "period": 8,
+  "offset": 2
+ },
+ "seed": 0,
+ "device": "mps",
+ "iterations": 1000,
+ "snap_at": [
+  10,
+  25,
+  50,
+  100,
+  250,
+  500,
+  1000
+ ],
+ "probes": {
+  "trained": [
+   32,
+   32,
+   32
+  ],
+  "taller": [
+   32,
+   48,
+   32
+  ]
+ }
+}
