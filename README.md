@@ -67,6 +67,7 @@ bash facade/run.sh train              # the original training (20 epochs on the 
 bash facade/run.sh test               # the original --prepvox on the 2 held-out buildings
 bash facade/run.sh ui                 # the original interactive window: hover over the style map
 bash facade/run.sh evaluate           # measure every output, 3D viewers, performance page, checks
+bash -c "FACADE_KEEP_MASS=0 .venv/bin/python main.py --data_style style_abstract --data_content content_abstract_ui --data_dir ./data/abstract/ --input_size 32 --output_size 128 --asymmetry --ui" # run ui with specific settings
 ```
 
 Step-by-step details, file formats and the time each step takes are in **[`facade/FACADE.md`](facade/FACADE.md)**.
