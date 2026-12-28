@@ -95,7 +95,16 @@ def cmd_preview(a):
     print("page:", page)
     if a.open:
         import subprocess
-        subprocess.Popen(["open", page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        import shutil
+        if shutil.which("open"):
+            subprocess.Popen(["open", page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif shutil.which("wslpath") and shutil.which("explorer.exe"):
+            win_page = subprocess.check_output(["wslpath", "-w", str(page)], text=True).strip()
+            subprocess.Popen(["explorer.exe", win_page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif shutil.which("xdg-open"):
+            subprocess.Popen(["xdg-open", page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            print(f"Open manually: {page}")
     return 0
 
 
