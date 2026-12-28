@@ -572,7 +572,7 @@ class IM_AE(object):
         style_codes = self.generator.style_codes.detach().cpu().numpy()
         style_codes = (style_codes-np.mean(style_codes,axis=0))/np.std(style_codes,axis=0)
 
-        embedded = TSNE(n_components=2,perplexity=16,learning_rate=10.0,n_iter=2000).fit_transform(style_codes)
+        embedded = TSNE(n_components=2,perplexity=min(16, max(1, len(style_codes)-1)),learning_rate=10.0,n_iter=2000).fit_transform(style_codes)
 
         print("rendering...")
         img_size = 5000
@@ -1029,7 +1029,7 @@ class IM_AE(object):
 
         if not use_precomputed_tsne:
             #compute
-            embedded = TSNE(n_components=2,perplexity=16,learning_rate=10.0,n_iter=2000).fit_transform(style_codes)
+            embedded = TSNE(n_components=2,perplexity=min(16, max(1, len(style_codes)-1)),learning_rate=10.0,n_iter=2000).fit_transform(style_codes)
             fout = open(config.sample_dir+"/"+"tsne_coords.txt", 'w')
             for i in range(self.styleset_len):
                 fout.write( str(embedded[i,0])+"\t"+str(embedded[i,1])+"\n" )
